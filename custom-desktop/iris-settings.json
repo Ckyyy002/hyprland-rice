@@ -207,7 +207,7 @@
   },
   "bar": {
     "autoHide": false,
-    "auxiliary": "tray",
+    "auxiliary": "none",
     "blockStyle": "plain",
     "centerModules": [],
     "clockAccent": "highlight",
@@ -268,7 +268,8 @@
     "padding": 100,
     "pageWidth": 440,
     "pieces": [
-      "workspaces"
+      "workspaces",
+      "tools"
     ],
     "piecesSide": "end",
     "position": "top",
@@ -280,7 +281,7 @@
     "screenList": [],
     "scrollAction": "volume",
     "scrollBubbles": true,
-    "shape": "auto",
+    "shape": "round",
     "strip": "clear",
     "trailing": "network"
   },
@@ -366,13 +367,13 @@
         "place": "right"
       },
       "tools": {
-        "enable": true,
-        "fx": 0.25,
-        "fy": 0.0388,
-        "place": "edge:top"
+        "enable": false,
+        "fx": 0.2964,
+        "fy": 0.0292,
+        "place": "island"
       },
       "tray": {
-        "enable": true,
+        "enable": false,
         "fx": 0.7856,
         "fy": 0.0388,
         "place": "edge:top"
@@ -426,9 +427,9 @@
     "scale": 100,
     "snap": true,
     "utility": {
-      "fx": 0.5,
-      "fy": 0.5,
-      "place": "island"
+      "fx": 0.4052,
+      "fy": 0.0258,
+      "place": "edge:top"
     }
   },
   "controlCenter": {
