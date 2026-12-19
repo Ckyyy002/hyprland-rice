@@ -1,0 +1,17 @@
+{
+  "monitors": [
+    {
+      "output": "eDP-1",
+      "mode": "1920x1200@59.99",
+      "position": "0x0",
+      "scale": 1,
+      "transform": 0,
+      "vrr": 0,
+      "mirror": "",
+      "cm": "srgb",
+      "sdrbrightness": 1,
+      "disabled": false,
+      "id": "Communications Supply Corporation (A division of WESCO)|0x0038|"
+    }
+  ]
+}

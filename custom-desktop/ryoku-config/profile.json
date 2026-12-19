@@ -1,0 +1,17 @@
+{
+  "blocks": {
+    "watermark": true,
+    "epithets": true,
+    "telemetry": true,
+    "signal": true,
+    "packages": false,
+    "palette": false,
+    "barcode": false,
+    "specs": false,
+    "marginalia": true
+  },
+  "text": {
+    "tagline": ""
+  },
+  "preset": "full"
+}

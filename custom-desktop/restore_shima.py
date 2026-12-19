@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put the saved Shima settings and colours back after a Ryoku update.
 
-Usage: restore_shima.py [--dry] [iris|colours|all]   (default: --dry all)
+Usage: restore_shima.py [--write] [iris|colours|sections|all]   (default: dry run, all)
 
 Writes shima-settings/inir.json > iris and colours.json > themePalette through the
 ryoku-shell daemon (`settings.patch`, the call the Hub uses). Run it by hand after an
@@ -14,10 +14,15 @@ home = os.path.expanduser("~")
 here = os.path.dirname(os.path.abspath(__file__)) + "/shima-settings/"
 args = sys.argv[1:]
 write = "--write" in args
-what = next((a for a in args if a in ("iris", "colours", "all")), "all")
+what = next((a for a in args if a in ("iris", "colours", "sections", "all")), "all")
 saved = {"inir.iris": json.load(open(here + "inir.json"))["iris"],
          "themePalette": json.load(open(here + "colours.json"))["themePalette"]}
-want = {"iris": ["inir.iris"], "colours": ["themePalette"], "all": list(saved)}[what]
+# Every other shell.json section (dock, bars, frameBars, qsbar, ...). Not theme/themePalette:
+# the theme keys differ between Ryoku releases. weatherLocation is personal and never saved.
+full = json.load(open(here + "../ryoku-config/shell.json"))
+sections = {k: v for k, v in full.items() if k not in ("inir", "theme", "themePalette", "weatherLocation")}
+saved.update(sections)
+want = {"iris": ["inir.iris"], "colours": ["themePalette"], "sections": list(sections), "all": list(saved)}[what]
 now = json.load(open(home + "/.config/ryoku/shell.json"))
 
 def lookup(path):

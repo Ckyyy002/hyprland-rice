@@ -5,7 +5,7 @@ Everything the Shima settings overlay shows, saved from `~/.config/ryoku/`:
 | File | From | Holds |
 |---|---|---|
 | `inir.json` | `shell.json` > `inir` | all Shima/iNiR options: `iris` (island, bubbles, dock, appearance, motion), `background` widgets, `sidebar`, `osd`, `lock`, `notifications`, ... |
-| `theme.json` | `shell.json` > `theme` | Ryoku style (`design`, `subshellDesign`, `colours`, `tint`) |
+| `theme.json` | `shell.json` > `theme` | the old release's theme section (`attributes`, `matugen`, `motion`, `theme`); the colours themselves are `themePalette` in `colours.json`. The new release uses other keys (`colours`, `design`, `subshellDesign`, `contrast`, `tint`). |
 | `visualizer.json`, `equalizer.json` | `~/.config/ryoku/` | the screen-edge sound bar and the equalizer |
 | `launcher.json` | `~/.config/ryoku/` | the Super+Space launcher look |
 

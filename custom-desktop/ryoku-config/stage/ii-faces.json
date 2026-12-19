@@ -1,0 +1,896 @@
+{
+  "background": {
+    "widgets": {
+      "ai_chat": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "topIcon": "spark",
+        "useMaterialSymbol": false,
+        "x": 200,
+        "y": 200
+      },
+      "android_search_bar": {
+        "action1": "music_rec",
+        "action2": "ai_chat",
+        "action3": "search",
+        "aspectRatio": "0.5x2",
+        "enable": false,
+        "icon1": "",
+        "icon2": "",
+        "icon3": "",
+        "placementStrategy": "free",
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "at_a_glance": {
+        "calendarWindowMinutes": 60,
+        "dualColumnMode": false,
+        "enable": false,
+        "enableCalendar": true,
+        "enableEmail": true,
+        "enableKdeConnect": true,
+        "enableLocalSend": true,
+        "enableMedia": true,
+        "enableTodo": true,
+        "enableWeather": true,
+        "placementStrategy": "free",
+        "servicePriority": [
+          "media",
+          "calendar",
+          "todo",
+          "email",
+          "localsend",
+          "kdeconnect",
+          "fallback"
+        ],
+        "widgetSize": 100,
+        "widthCells": 3,
+        "x": 400,
+        "y": 100
+      },
+      "bluetooth_battery": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "bluetooth_earbuds_stem": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "showDeviceName": true,
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "bluetooth_fill_cards": {
+        "enable": false,
+        "expressiveColors": false,
+        "maxDevices": 4,
+        "placementStrategy": "free",
+        "showDeviceName": true,
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "bluetooth_headphone": {
+        "enable": false,
+        "expressiveColors": false,
+        "halfSize": true,
+        "placementStrategy": "free",
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "bluetooth_headphone_cookie": {
+        "enable": false,
+        "expressiveColors": false,
+        "materialShape": "Cookie12Sided",
+        "placementStrategy": "free",
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "bluetooth_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "calendar_agenda": {
+        "enable": false,
+        "expressiveColors": false,
+        "maxEvents": 0,
+        "placementStrategy": "free",
+        "showEventDots": true,
+        "weekStart": "monday",
+        "x": 200,
+        "y": 200
+      },
+      "calendar_grid": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "weekStart": "monday",
+        "x": 200,
+        "y": 200
+      },
+      "calendar_minimal": {
+        "enable": false,
+        "expressiveColors": false,
+        "monthFormat": "MMMM",
+        "placementStrategy": "free",
+        "weekdayFormat": "dddd",
+        "x": 200,
+        "y": 200
+      },
+      "calendar_next_event": {
+        "enable": false,
+        "expressiveColors": false,
+        "maxEvents": 0,
+        "placementStrategy": "free",
+        "showAddButton": true,
+        "x": 200,
+        "y": 200
+      },
+      "calendar_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "weekdayFormat": "dddd",
+        "x": 200,
+        "y": 200
+      },
+      "calendar_upcoming_3days": {
+        "daysShown": 3,
+        "enable": false,
+        "expressiveColors": false,
+        "maxEventsPerDay": 0,
+        "placementStrategy": "free",
+        "showAddButton": true,
+        "x": 200,
+        "y": 200
+      },
+      "circle_pointer_clock": {
+        "boldFont": true,
+        "enable": false,
+        "enableGlassReflection": false,
+        "placementStrategy": "free",
+        "showDots": true,
+        "useBlackBg": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "circular_media": {
+        "enable": false,
+        "enableGlassReflection": true,
+        "enableShadows": true,
+        "placementStrategy": "free",
+        "showDevicePill": true,
+        "showNextButton": true,
+        "showPrevButton": true,
+        "useAlbumColors": true,
+        "widgetSize": 100,
+        "x": 249.21,
+        "y": 612.92
+      },
+      "clock_cookie": {
+        "aiStyling": false,
+        "backgroundShape": "Arch",
+        "backgroundStyle": "cookie",
+        "constantlyRotate": false,
+        "dateStyle": "bubble",
+        "dialNumberStyle": "full",
+        "disableAnimationOnLock": false,
+        "enable": false,
+        "hourHandStyle": "fill",
+        "hourMarks": false,
+        "minuteHandStyle": "medium",
+        "placementStrategy": "free",
+        "quoteEnable": false,
+        "quoteText": "",
+        "secondHandStyle": "dot",
+        "sides": 14,
+        "timeIndicators": true,
+        "x": 1518.98,
+        "y": 168.8
+      },
+      "clock_dial": {
+        "enable": false,
+        "enableInnerShadow": true,
+        "enableShadows": true,
+        "hourHandStyle": "fill",
+        "minuteHandStyle": "medium",
+        "placementStrategy": "free",
+        "secondHandStyle": "dot",
+        "showMinuteHand": true,
+        "showNumberRing": false,
+        "showSecondHand": false,
+        "showTicks": true,
+        "x": 200,
+        "y": 200
+      },
+      "clock_digital": {
+        "adaptiveAlignment": true,
+        "animateChange": true,
+        "colorful": false,
+        "enable": false,
+        "font": {
+          "roundness": 0,
+          "size": 90,
+          "weight": 350,
+          "width": 100
+        },
+        "lineSpacing": 0,
+        "placementStrategy": "free",
+        "quoteEnable": false,
+        "quoteText": "",
+        "showColon": true,
+        "showDate": true,
+        "showSeconds": false,
+        "vertical": false,
+        "x": 200,
+        "y": 200
+      },
+      "clock_expressive_card": {
+        "enable": false,
+        "placementStrategy": "free",
+        "widgetSize": 100,
+        "x": 200,
+        "y": 200
+      },
+      "clock_flex": {
+        "enable": false,
+        "placementStrategy": "free",
+        "useAltColors": false,
+        "widgetSize": 100,
+        "x": 200,
+        "y": 200
+      },
+      "clock_hori": {
+        "enable": false,
+        "placementStrategy": "free",
+        "showColon": true,
+        "useAltColors": false,
+        "widgetSize": 100,
+        "x": 200,
+        "y": 200
+      },
+      "clock_ios": {
+        "clockFontVariant": "bold",
+        "dateFontVariant": "medium",
+        "dateSpacing": 0,
+        "enable": false,
+        "placementStrategy": "free",
+        "showDate": true,
+        "timeFormat": "system",
+        "x": 200,
+        "y": 200
+      },
+      "clock_nagasaki": {
+        "enable": false,
+        "monochrome": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "clock_nothing": {
+        "enable": false,
+        "placementStrategy": "free",
+        "showAmPmChip": true,
+        "showDate": true,
+        "showTopLabel": true,
+        "use24h": true,
+        "useAccentColor": false,
+        "x": 200,
+        "y": 200
+      },
+      "clock_word": {
+        "backgroundShape": "Circle",
+        "backgroundStyle": "shape",
+        "enable": false,
+        "placementStrategy": "free",
+        "size": 240,
+        "x": 200,
+        "y": 200
+      },
+      "colorScheme": "default",
+      "compact_media": {
+        "dynamicAlbumColors": false,
+        "enable": false,
+        "enableShadows": true,
+        "placementStrategy": "free",
+        "widgetSize": 100,
+        "x": 200,
+        "y": 200
+      },
+      "concentric_clock": {
+        "boldFont": false,
+        "bottomSubDialContent": "weather_temp",
+        "dialMarginOffset": 3,
+        "dialStyle": "concentric",
+        "enable": false,
+        "enableGlassReflection": false,
+        "enableShadows": true,
+        "frameStyle": "none",
+        "hourFontRound": 100,
+        "hourFontWeight": 600,
+        "hourFontWidth": 85,
+        "hourHandStyle": "hide",
+        "hourPixelSize": 30,
+        "minuteHandStyle": "hide",
+        "minutePillLeftMargin": 67,
+        "minuteStyle": "pill_horizontal",
+        "placementStrategy": "free",
+        "quoteEnable": false,
+        "quoteText": "",
+        "secondHandStyle": "hide",
+        "showArc24h": false,
+        "showHourMarks": false,
+        "showHourSubDial": false,
+        "showHourText": true,
+        "showMinuteDot": false,
+        "showSunsetDial": false,
+        "subdialMarginOffset": 5,
+        "use24h": true,
+        "useBlackBg": false,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "dark_mode_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "date": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "uppercaseMonth": true,
+        "x": 100,
+        "y": 100
+      },
+      "devices_battery_list": {
+        "enable": false,
+        "expressiveColors": false,
+        "maxDevices": 4,
+        "placementStrategy": "free",
+        "showDeviceName": true,
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "devices_battery_list_1x1": {
+        "enable": false,
+        "expressiveColors": false,
+        "maxDevices": 4,
+        "placementStrategy": "free",
+        "showDeviceName": true,
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "easy_effects_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "easyeffects_preset_landscape": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "easyeffects_preset_portrait": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "email_inbox": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "email_inbox_2x1": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "enableGrid": false,
+      "enableInnerShadow": false,
+      "enableShadows": false,
+      "grid_card_clock": {
+        "enable": false,
+        "placementStrategy": "free",
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "media": {
+        "backgroundShape": "Cookie12Sided",
+        "dynamicAlbumColors": false,
+        "enable": true,
+        "enableShadows": true,
+        "glow": {
+          "brightness": 10,
+          "enable": true
+        },
+        "hideAllButtons": false,
+        "placementStrategy": "free",
+        "rotateAlbumArt": true,
+        "showArtist": true,
+        "showControls": true,
+        "showDevicePill": true,
+        "showLyrics": true,
+        "showPreviousToggle": true,
+        "showProgressSlider": true,
+        "showTimeInfo": true,
+        "style": "circular",
+        "tintArtCover": false,
+        "useAlbumColors": true,
+        "visualizer": {
+          "blur": 1,
+          "enable": false,
+          "opacity": 0.15,
+          "smoothing": 2
+        },
+        "x": 249.21,
+        "y": 612.92
+      },
+      "media_cd": {
+        "dynamicAlbumColors": false,
+        "enable": false,
+        "enableInnerShadow": true,
+        "enableShadows": true,
+        "placementStrategy": "free",
+        "widgetSize": 100,
+        "x": 200,
+        "y": 200
+      },
+      "mic_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "mobile_battery": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "month_clock": {
+        "boldFont": true,
+        "enable": false,
+        "enableGlassReflection": false,
+        "hourHandStyle": "hollow",
+        "minuteHandStyle": "bold",
+        "placementStrategy": "free",
+        "secondHandStyle": "line",
+        "showDayPill": true,
+        "showDayRing": true,
+        "showMonthPill": true,
+        "showMonthRing": true,
+        "showTickMarks": true,
+        "showWeekPill": true,
+        "showWeekRing": true,
+        "useBlackBg": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "nagasaki_text": {
+        "colorStyle": "surface",
+        "enable": false,
+        "placementStrategy": "free",
+        "size": 200,
+        "x": 200,
+        "y": 200
+      },
+      "notes_widget": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "notes_widget_2x1": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "nothing_ring_media": {
+        "enable": false,
+        "enableShadows": true,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "nothing_weather_circle": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "showTemperature": false,
+        "x": 200,
+        "y": 200
+      },
+      "nothing_wheel_clock": {
+        "accentMinute": true,
+        "enable": false,
+        "placementStrategy": "free",
+        "showDateHeader": true,
+        "showMinuteNeighbors": true,
+        "timeFormat": "system",
+        "x": 200,
+        "y": 200
+      },
+      "pc_battery_bars": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "showPercentage": true,
+        "showStatus": true,
+        "x": 200,
+        "y": 200
+      },
+      "pc_battery_cable": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "showChargingIcon": true,
+        "showPercentage": true,
+        "x": 200,
+        "y": 200
+      },
+      "photo": {
+        "enable": false,
+        "expressiveColors": false,
+        "fitMode": "crop",
+        "imagePath": "",
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "photo_1x1": {
+        "backgroundShape": "Cookie9Sided",
+        "enable": false,
+        "fitMode": "crop",
+        "imagePath": "",
+        "placementStrategy": "free",
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "photo_minimal_temp_2x1": {
+        "enable": false,
+        "expressiveColors": false,
+        "fitMode": "crop",
+        "imagePath": "",
+        "placementStrategy": "free",
+        "showOverlay": true,
+        "x": 200,
+        "y": 200
+      },
+      "photo_pill_2x1": {
+        "enable": false,
+        "expressiveColors": false,
+        "fitMode": "crop",
+        "imagePath": "",
+        "placementStrategy": "free",
+        "showOverlay": true,
+        "x": 200,
+        "y": 200
+      },
+      "photo_weather_2x1": {
+        "enable": false,
+        "expressiveColors": false,
+        "fitMode": "crop",
+        "imagePath": "",
+        "placementStrategy": "free",
+        "showOverlay": true,
+        "x": 200,
+        "y": 200
+      },
+      "quick_actions": {
+        "bottomButton1": "translator",
+        "bottomButton2": "phone",
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "quote": {
+        "enable": false,
+        "expressiveColors": false,
+        "fontSize": 16,
+        "placementStrategy": "free",
+        "quoteText": "",
+        "x": 200,
+        "y": 200
+      },
+      "resource_cpu_pill": {
+        "aspectRatio": "2x0.5",
+        "enable": false,
+        "placementStrategy": "free",
+        "showDetails": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "resource_disk_pill": {
+        "aspectRatio": "2x0.5",
+        "enable": false,
+        "placementStrategy": "free",
+        "showDetails": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "resource_fill_cards": {
+        "enable": false,
+        "enableCpu": true,
+        "enableDisk": true,
+        "enableRam": true,
+        "orientation": "horizontal",
+        "placementStrategy": "free",
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "resource_nothing_cpu": {
+        "enable": false,
+        "placementStrategy": "free",
+        "useAccentColor": false,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "resource_nothing_disk": {
+        "enable": false,
+        "placementStrategy": "free",
+        "useAccentColor": false,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "resource_nothing_ram": {
+        "enable": false,
+        "placementStrategy": "free",
+        "useAccentColor": false,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "resource_ram_pill": {
+        "aspectRatio": "2x0.5",
+        "enable": false,
+        "placementStrategy": "free",
+        "showDetails": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "scallop_dot_clock": {
+        "boldFont": true,
+        "enable": false,
+        "enableGlassReflection": false,
+        "placementStrategy": "free",
+        "showDots": true,
+        "showHourHand": true,
+        "showMinuteBubble": true,
+        "useBlackBg": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "scallop_number_clock": {
+        "boldFont": true,
+        "enable": false,
+        "enableGlassReflection": false,
+        "placementStrategy": "free",
+        "showDots": true,
+        "showHourHand": true,
+        "showMinuteBubble": true,
+        "useBlackBg": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "screen_record_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "search_pill": {
+        "action1": "ai_chat",
+        "action2": "music_rec",
+        "action3": "search",
+        "aiLogo": "rashin",
+        "aspectRatio": "0.5x2",
+        "enable": false,
+        "outerLeftIcon": "spark",
+        "placementStrategy": "free",
+        "useMaterialSymbolForOuterLeftIcon": false,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "tintOpacity": 0.55,
+      "tintOpacityEnabled": false,
+      "triple_ring_clock": {
+        "boldFont": true,
+        "enable": false,
+        "enableGlassReflection": false,
+        "placementStrategy": "free",
+        "useBlackBg": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "volume_mute_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      },
+      "water_reminder": {
+        "dailyGoal": 8,
+        "enable": false,
+        "expressiveColors": false,
+        "intervalHours": 2,
+        "placementStrategy": "free",
+        "reminderText": "Time to hydrate! 💧",
+        "x": 200,
+        "y": 200
+      },
+      "wearos_arc_clock": {
+        "blackBackground": false,
+        "bottomComplication": "calendar",
+        "enable": false,
+        "enableBackgroundPattern": true,
+        "enableGlassReflection": true,
+        "enableShadows": false,
+        "leftComplication": "weather",
+        "placementStrategy": "free",
+        "rightComplication": "battery",
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "wearos_clock": {
+        "enable": false,
+        "enableGlassReflection": true,
+        "enableShadows": true,
+        "placementStrategy": "free",
+        "showBatteryPill": true,
+        "showBedtimeIcon": true,
+        "showBezelRing": true,
+        "showDateComplication": true,
+        "showDigitalTimePill": true,
+        "showDistroLogo": true,
+        "showHourSubDial": true,
+        "showInnerNumbers": true,
+        "showKdeConnect": true,
+        "showMinuteHand": true,
+        "showOuterNumbers": true,
+        "showSunsetComplication": true,
+        "widgetSize": 100,
+        "x": 400,
+        "y": 100
+      },
+      "weather": {
+        "backgroundShape": "Cookie9Sided",
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "showIcon": true,
+        "showTemperature": true,
+        "style": "default",
+        "x": 400,
+        "y": 100
+      },
+      "weather_card": {
+        "enable": false,
+        "expressiveColors": true,
+        "placementStrategy": "free",
+        "showForecast": true,
+        "showLocation": true,
+        "x": 200,
+        "y": 200
+      },
+      "weather_circle": {
+        "enable": false,
+        "expressiveColors": true,
+        "placementStrategy": "free",
+        "showLocation": true,
+        "showTemperature": true,
+        "x": 200,
+        "y": 200
+      },
+      "weather_forecast": {
+        "enable": false,
+        "expressiveColors": true,
+        "placementStrategy": "free",
+        "showForecast": true,
+        "showLocation": true,
+        "showRefresh": true,
+        "x": 200,
+        "y": 200
+      },
+      "weather_hourly": {
+        "enable": false,
+        "expressiveColors": true,
+        "placementStrategy": "free",
+        "showForecast": true,
+        "showHourly": true,
+        "showLocation": true,
+        "x": 200,
+        "y": 200
+      },
+      "weather_icon": {
+        "backgroundShape": "Cookie12Sided",
+        "enable": false,
+        "expressiveColors": true,
+        "placementStrategy": "free",
+        "showBackground": true,
+        "x": 200,
+        "y": 200
+      },
+      "weather_pill": {
+        "enable": false,
+        "expressiveColors": true,
+        "placementStrategy": "free",
+        "showIcon": true,
+        "showTemperature": true,
+        "x": 200,
+        "y": 200
+      },
+      "weather_typography": {
+        "enable": false,
+        "expressiveColors": true,
+        "placementStrategy": "free",
+        "showCondition": true,
+        "showFeelsLike": true,
+        "showLocation": true,
+        "x": 200,
+        "y": 200
+      },
+      "widgetsScale": 1,
+      "wifi_pill": {
+        "enable": false,
+        "expressiveColors": false,
+        "placementStrategy": "free",
+        "x": 200,
+        "y": 200
+      }
+    }
+  }
+}

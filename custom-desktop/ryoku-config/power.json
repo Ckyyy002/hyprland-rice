@@ -1,0 +1,12 @@
+{
+  "idle": {
+    "battery": {
+      "screenOffSec": 360,
+      "suspendSec": 600
+    },
+    "ac": {
+      "screenOffSec": 0,
+      "suspendSec": 0
+    }
+  }
+}

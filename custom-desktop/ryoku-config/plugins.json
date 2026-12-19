@@ -1,0 +1,12 @@
+{
+  "mjw-battery": {
+    "enabled": false,
+    "host": "desktopWidget",
+    "settings": {},
+    "desktopWidget": {
+      "x": 64,
+      "y": 640,
+      "scale": 0.8
+    }
+  }
+}

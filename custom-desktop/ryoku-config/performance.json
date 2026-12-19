@@ -1,0 +1,10 @@
+{
+  "ambientBarMotion": false,
+  "autoPowerSaverOnBattery": false,
+  "lowPowerMode": false,
+  "powerProfileEffects": true,
+  "unloadLauncherWhenIdle": true,
+  "unloadOverviewWhenIdle": true,
+  "unloadVisualizerWhenSilent": true,
+  "unloadWidgetsWhenCovered": true
+}
