@@ -1,0 +1,26 @@
+{
+  "attributes": {
+    "font": {
+      "primary": "",
+      "secondary": "",
+      "tertiary": ""
+    },
+    "sizing": {
+      "border_width": 2,
+      "radius_widget": 8,
+      "radius_window": 8
+    },
+    "window_opacity": 1
+  },
+  "matugen": {
+    "contrast": 0,
+    "mode": "Dark",
+    "preference": "Darkness",
+    "scheme_type": "TonalSpot"
+  },
+  "motion": {
+    "reduce": false,
+    "scale": 1
+  },
+  "theme": "iris-kanagawa-dragon"
+}

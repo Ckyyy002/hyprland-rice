@@ -1,0 +1,14 @@
+{
+  "bgBlur": 2,
+  "heroImage": "file://~/Pictures/Wallpapers/1004017-colorized.png",
+  "heroPosX": 0.5,
+  "heroPosY": 0.5,
+  "heroStrength": 0.7970999999999999,
+  "horizonColor": "#ffc777",
+  "horizonMode": "auto",
+  "radius": 16,
+  "resultSettleMs": 360,
+  "showGreeting": true,
+  "showWeather": true,
+  "variant": "orpheus"
+}
