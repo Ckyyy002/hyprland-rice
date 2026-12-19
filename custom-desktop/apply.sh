@@ -22,7 +22,7 @@
 #                       instead of replacing the music bubble.
 #        - timerring.py: that bubble's progress ring fills as the timer runs.
 #        - toolsclock.py: its card shows the time left, with pause and stop.
-#        - islandrest.py: volume/brightness popups no longer merge the tray bubble.
+# (islandrest.py retired: iris now holds the island geometry itself.)
 #        - notestyping.py + irisbar.py: typing in a desktop note no longer
 #                       hides the bars.
 #   4. Settings (settings.json) and the timer ringtone, put back after a reset.
@@ -84,6 +84,8 @@ forked_patch() {
     local scripts=() s
     for s in "$@"; do scripts+=("$DIR/patches/$s"); done
     local base="$SHIPPED/$rel" fork="$OVERLAY/$rel" stamp="$DIR/state/$name.sha256"
+    # iris (Shima) is a Ryostore subshell now, no longer in the shipped tree.
+    [ -f "$base" ] || base="$HOME/.cache/ryoku/ryostore/v2/subshells/iris/qml/$rel"
     [ -f "$base" ] || { log "$name: Ryoku file missing; skipped"; return 0; }
     local hash
     hash=$(cat "$base" "${scripts[@]}" | sha256sum | cut -d' ' -f1)
@@ -119,7 +121,7 @@ theme() {
     if [ -f "$live/QsTimer.qml" ] && grep -q 'QsReveal.qml' "$live/Main.qml" 2>/dev/null; then
         # Our edits are still there: the live theme is the newest, so the
         # backup follows it (your own later edits are kept, never reverted).
-        for f in Main.qml QsReveal.qml QsTimer.qml QsOsd.qml; do
+        for f in Main.qml QsReveal.qml QsTimer.qml QsOsd.qml QsBattery.qml; do
             [ -f "$live/$f" ] || continue
             if ! cmp -s "$live/$f" "$backup/$f"; then
                 cp "$live/$f" "$backup/$f"
@@ -128,7 +130,7 @@ theme() {
         done
     else
         # Theme was reinstalled (our files gone): put them back.
-        for f in Main.qml QsReveal.qml QsTimer.qml QsOsd.qml; do
+        for f in Main.qml QsReveal.qml QsTimer.qml QsOsd.qml QsBattery.qml; do
             [ -f "$backup/$f" ] && cp "$backup/$f" "$live/$f"
         done
         log "theme: restored your r1999-2 lock screen files"
@@ -155,7 +157,7 @@ forked_patch calendar inir/modules/iris/sidebar/IrisSidebarSection.qml calendar.
 forked_patch notes    shell/modules/desktop/notes/NotesWidget.qml       notes.py notesblur.py
 forked_patch osd      shell/modules/osd/OsdWindow.qml                   osd.py
 forked_patch dnd      inir/services/Notifications.qml                   dnd.py
-forked_patch island   inir/modules/iris/bar/IrisIsland.qml             btleft.py timerisland.py islandrest.py
+forked_patch island   inir/modules/iris/bar/IrisIsland.qml             btleft.py timerisland.py
 forked_patch stage    inir/modules/iris/stage/IrisStage.qml            timerstage.py
 forked_patch face     inir/modules/iris/components/IrisBubbleFace.qml  timerring.py wsdots.py
 forked_patch tools    inir/modules/iris/bar/IrisTools.qml              toolsclock.py

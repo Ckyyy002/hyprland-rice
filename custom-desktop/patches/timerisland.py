@@ -12,10 +12,10 @@ src, out = sys.argv[1], sys.argv[2]
 s = open(src).read()
 
 EDITS = [
-    ("""        if (root.timerKind.length > 0) list.push("timer")
+    ("""            else if (kind === "timer" && root.timerKind.length > 0) list.push("timer")
 """,
-     """        // Custom (timerisland.py): the floating Timers bubble carries the timer.
-        if (root.timerKind.length > 0 && !root.floatsAlone("tools")) list.push("timer")
+     """            // Custom (timerisland.py): the floating Timers bubble carries the timer.
+            else if (kind === "timer" && root.timerKind.length > 0 && !root.floatsAlone("tools")) list.push("timer")
 """),
 ]
 

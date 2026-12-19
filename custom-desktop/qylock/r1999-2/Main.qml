@@ -126,13 +126,26 @@ Item {
         }
     }
 
+    // Battery percent under the clock (Quickshell lock only).
+    Loader { id: batSource; active: typeof sddm !== "undefined" && sddm.fingerprintHint === true; source: "QsBattery.qml" }
+    Text {
+        id: batText
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: cornerClock.bottom; anchors.topMargin: 10 * s
+        visible: text !== ""; z: 1000
+        opacity: root.interactionMode ? 0.3 : 0.85
+        Behavior on opacity { NumberAnimation { duration: 600 } }
+        text: batSource.item && batSource.item.label !== "" ? (batSource.item.status === "Charging" ? "⚡ " : "") + batSource.item.label : ""
+        font.family: titleFont.name; font.pixelSize: 24 * s; font.letterSpacing: 4 * s; color: root.fg
+    }
+
     // Active iris timers (countdown / pomodoro / stopwatch), under the clock.
     Loader { id: timerSource; active: typeof sddm !== "undefined" && sddm.fingerprintHint === true; source: "QsTimer.qml" }
     Column {
         id: timerPanel
         readonly property var rows: timerSource.item ? timerSource.item.rows : []
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: cornerClock.bottom; anchors.topMargin: 20 * s
+        anchors.top: batText.visible ? batText.bottom : cornerClock.bottom; anchors.topMargin: 20 * s
         spacing: 10 * s; z: 1000
         opacity: rows.length === 0 ? 0 : (root.interactionMode ? 0.3 : 1.0)
         visible: opacity > 0
@@ -182,7 +195,7 @@ Item {
         anchors.bottom: parent.bottom; anchors.bottomMargin: 150 * s
         anchors.horizontalCenter: parent.horizontalCenter
         width: 800 * s; height: 260 * s; z: 200
-        opacity: 1 - root.exit
+        opacity: (1 - root.exit) * (1 - root.menuFade)
 
         // Wrong password: a short horizontal shake.
         transform: Translate { id: shakeShift }
@@ -319,7 +332,7 @@ Item {
                 font.family: titleFont.name; font.pixelSize: 15 * s
                 font.letterSpacing: (sMa.containsMouse || root.sessionMenuOpen) ? 8 * s : 6 * s
                 color: (sMa.containsMouse || root.sessionMenuOpen) ? root.gold : root.fg
-                anchors.left: parent.left; anchors.leftMargin: 25 * s; opacity: 0.9
+                anchors.left: parent.left; anchors.leftMargin: 25 * s; anchors.verticalCenter: parent.verticalCenter; opacity: 0.9
                 Behavior on color { ColorAnimation { duration: 300 } }
                 Behavior on font.letterSpacing { NumberAnimation { duration: 450; easing.type: Easing.OutQuart } }
                 layer.enabled: true; layer.effect: DropShadow { color: "#cc000000"; radius: 10 }
@@ -332,7 +345,7 @@ Item {
                 Behavior on x { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
             }
         }
-        MouseArea { id: sMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.sessionMenuOpen = !root.sessionMenuOpen }
+        MouseArea { id: sMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.sessionMenuOpen = !root.sessionMenuOpen; root.powerMenuOpen = false } }
 
         Item {
             id: sMenu
@@ -364,36 +377,135 @@ Item {
         }
     }
 
-    // System
-    Row {
-        id: sysCommands
-        anchors.right: parent.right; anchors.rightMargin: 100 * s
+    // Power: one POWER entry at bottom-middle that opens upward like the session menu.
+    property bool powerMenuOpen: false
+    property real menuFade: root.powerMenuOpen ? 1 : 0
+    Behavior on menuFade { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
+    // Dims everything but the power menu; a click outside closes it.
+    Rectangle {
+        anchors.fill: parent; z: 2050
+        color: "#000000"; opacity: 0.65 * root.menuFade; visible: opacity > 0
+        MouseArea { anchors.fill: parent; onClicked: root.powerMenuOpen = false }
+    }
+    Item {
+        id: powerGroup
+        readonly property var actions: [{ text: "SLEEP", action: "suspend" }, { text: "REBOOT", action: "reboot" }, { text: "SHUTDOWN", action: "powerOff" }]
+        anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom; anchors.bottomMargin: 80 * s
-        spacing: 60 * s; z: 1000
+        width: 260 * s; height: 50 * s; z: 2100
         opacity: root.interactionMode ? 0.3 : 1.0
         Behavior on opacity { NumberAnimation { duration: 600 } }
 
-        Repeater {
-            model: [{ id: "sleep", text: "SLEEP", action: "suspend" }, { id: "restart", text: "REBOOT", action: "reboot" }, { id: "power", text: "SHUTDOWN", action: "powerOff" }]
-            delegate: Item {
-                width: 200 * s; height: 40 * s
-                Text {
-                    id: cmdText
-                    text: modelData.text; font.family: titleFont.name; font.pixelSize: 15 * s; font.letterSpacing: bMa.containsMouse ? 8 * s : 6 * s; color: bMa.containsMouse ? root.gold : root.fg
-                    anchors.right: parent.right; anchors.rightMargin: 25 * s; transformOrigin: Item.Right
-                    Behavior on color { ColorAnimation { duration: 300 } }
-                    Behavior on font.letterSpacing { NumberAnimation { duration: 450; easing.type: Easing.OutQuart } }
-                    layer.enabled: true; layer.effect: DropShadow { color: "#cc000000"; radius: 10 }
+        Text {
+            id: powerLabel
+            text: "POWER"; font.family: titleFont.name; font.pixelSize: 15 * s
+            font.letterSpacing: (pMa.containsMouse || root.powerMenuOpen) ? 8 * s : 6 * s
+            color: (pMa.containsMouse || root.powerMenuOpen) ? root.gold : root.fg
+            anchors.centerIn: parent; opacity: 0.9
+            Behavior on color { ColorAnimation { duration: 300 } }
+            Behavior on font.letterSpacing { NumberAnimation { duration: 450; easing.type: Easing.OutQuart } }
+            layer.enabled: true; layer.effect: DropShadow { color: "#cc000000"; radius: 10 }
+        }
+        Text {
+            text: "✦"; font.pixelSize: 12 * s; color: root.gold; anchors.verticalCenter: powerLabel.verticalCenter
+            anchors.right: powerLabel.left; opacity: (pMa.containsMouse || root.powerMenuOpen) ? 1.0 : 0
+            anchors.rightMargin: (pMa.containsMouse || root.powerMenuOpen) ? 14 * s : 19 * s
+            Behavior on opacity { NumberAnimation { duration: 350 } }
+            Behavior on anchors.rightMargin { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
+        }
+        MouseArea { id: pMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.powerMenuOpen = !root.powerMenuOpen; root.sessionMenuOpen = false } }
+
+        Item {
+            id: pMenu
+            anchors.bottom: parent.top; anchors.bottomMargin: 20 * s
+            anchors.horizontalCenter: parent.horizontalCenter; width: 340 * s
+            height: root.powerMenuOpen ? (56 * s * powerGroup.actions.length) + 30 * s : 0; clip: true
+            Behavior on height { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
+
+            Rectangle { anchors.fill: parent; color: "#111111"; opacity: 0.6; radius: 4 * s; layer.enabled: true; layer.effect: DropShadow { color: "#aa000000"; radius: 15 } }
+            Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: 1.2 * s; color: root.gold; opacity: 0.4 }
+
+            Column {
+                anchors.fill: parent; anchors.topMargin: 15 * s; spacing: 12 * s
+                Repeater {
+                    model: powerGroup.actions
+                    delegate: Item {
+                        width: pMenu.width; height: 44 * s; property bool itemHover: pmMa.containsMouse
+                        Text { text: "✦"; font.pixelSize: 15 * s; color: root.gold; anchors.right: pmText.left; anchors.rightMargin: 16 * s; anchors.verticalCenter: parent.verticalCenter; opacity: itemHover ? 1.0 : 0; Behavior on opacity { NumberAnimation { duration: 200 } } }
+                        Text {
+                            id: pmText
+                            text: modelData.text; font.family: titleFont.name; font.pixelSize: 18 * s; font.letterSpacing: 4 * s
+                            color: itemHover ? root.gold : root.fg; opacity: itemHover ? 1.0 : 0.6
+                            anchors.centerIn: parent
+                            Behavior on opacity { NumberAnimation { duration: 200 } }
+                            Behavior on color { ColorAnimation { duration: 200 } }
+                        }
+                        MouseArea { id: pmMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.powerMenuOpen = false; if (typeof sddm !== "undefined") sddm[modelData.action]() } }
+                    }
                 }
-                Text {
-                    text: "✦"; font.pixelSize: 12 * s; color: root.gold; anchors.verticalCenter: cmdText.verticalCenter
-                    anchors.right: parent.right; opacity: bMa.containsMouse ? 1.0 : 0; anchors.rightMargin: bMa.containsMouse ? 0 : -5 * s
-                    Behavior on opacity { NumberAnimation { duration: 350 } }
-                    Behavior on anchors.rightMargin { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
-                }
-                MouseArea { id: bMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (typeof sddm !== "undefined") sddm[modelData.action]() } }
             }
         }
+    }
+
+    // Keyboard layout, in the theme's style. The Ryoku lock wrapper draws a
+    // generic badge beside this theme (LayoutBadge.qml, shipped); we find it,
+    // hide it, and reuse its feed. If it isn't found, the wrapper's badge stays.
+    property var layoutBadge: null
+    Timer {
+        id: badgeFinder
+        property int tries: 0
+        interval: 100; running: root.isQuickshell || (typeof sddm !== "undefined" && sddm.fingerprintHint === true)
+        repeat: true
+        onTriggered: {
+            for (let p = root.parent; p && !root.layoutBadge; p = p.parent) {
+                for (let i = 0; i < p.children.length; i++) {
+                    const c = p.children[i]
+                    if (c !== root && c.feed !== undefined && c.shortcut !== undefined && c.feed && typeof c.feed.cycle === "function") {
+                        c.visible = false
+                        root.layoutBadge = c
+                        break
+                    }
+                }
+            }
+            if (root.layoutBadge || ++tries >= 30) stop()
+        }
+    }
+    Item {
+        id: layoutGroup
+        readonly property var feed: root.layoutBadge ? root.layoutBadge.feed : null
+        // Bottom right, on the same centre line as session (left) and power (middle).
+        anchors.right: parent.right; anchors.rightMargin: 100 * s
+        anchors.verticalCenter: powerGroup.verticalCenter
+        width: layoutRow.implicitWidth + 50 * s; height: 40 * s; z: 1000
+        visible: feed !== null && feed.switchable
+        opacity: root.interactionMode ? 0.3 : 1.0
+        Behavior on opacity { NumberAnimation { duration: 600 } }
+
+        Text {
+            text: "✦"; font.pixelSize: 12 * s; color: root.gold; anchors.verticalCenter: layoutRow.verticalCenter
+            anchors.right: parent.right; opacity: lMa.containsMouse ? 1.0 : 0; anchors.rightMargin: lMa.containsMouse ? 0 : -5 * s
+            Behavior on opacity { NumberAnimation { duration: 350 } }
+            Behavior on anchors.rightMargin { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
+        }
+        Row {
+            id: layoutRow
+            anchors.right: parent.right; anchors.rightMargin: 25 * s; anchors.verticalCenter: parent.verticalCenter
+            spacing: 18 * s
+            Text {
+                text: (layoutGroup.feed && layoutGroup.feed.active.length > 0 ? layoutGroup.feed.active : "LAYOUT").toUpperCase()
+                font.family: titleFont.name; font.pixelSize: 15 * s; font.letterSpacing: lMa.containsMouse ? 8 * s : 6 * s
+                color: lMa.containsMouse ? root.gold : root.fg
+                Behavior on color { ColorAnimation { duration: 300 } }
+                Behavior on font.letterSpacing { NumberAnimation { duration: 450; easing.type: Easing.OutQuart } }
+                layer.enabled: true; layer.effect: DropShadow { color: "#cc000000"; radius: 10 }
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.layoutBadge ? root.layoutBadge.shortcut.toUpperCase() : ""
+                font.family: titleFont.name; font.pixelSize: 11 * s; font.letterSpacing: 3 * s; color: root.fg; opacity: 0.45
+            }
+        }
+        MouseArea { id: lMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: layoutGroup.feed.cycle() }
     }
 
     // Unlock flash: gold bloom that settles to black as the lock hands over.
@@ -460,7 +572,7 @@ Item {
         onTriggered: if (root.verifying && !root.unlocking) { root.releaseGather(); passInput.forceActiveFocus() }
     }
 
-    function startInteraction() { root.interactionMode = true; passInput.forceActiveFocus() }
+    function startInteraction() { root.powerMenuOpen = false; root.interactionMode = true; passInput.forceActiveFocus() }
     function toggleUser() { if (typeof userModel !== "undefined" && userModel.rowCount() > 0) root.userIndex = (root.userIndex + 1) % userModel.rowCount() }
 
     Connections {
@@ -470,6 +582,7 @@ Item {
     }
 
     focus: true
+    Keys.onEscapePressed: (event) => { root.powerMenuOpen = false; root.sessionMenuOpen = false; event.accepted = true }
     Keys.onReturnPressed: (event) => { if (!root.interactionMode) { startInteraction(); event.accepted = true } }
     Keys.onEnterPressed: (event) => { if (!root.interactionMode) { startInteraction(); event.accepted = true } }
     Keys.onPressed: (event) => { if (!root.interactionMode) { if (event.key === Qt.Key_Space) { startInteraction(); event.accepted = true; return } if (event.text.length > 0 && event.text[0].match(/[a-z0-9]/i)) { startInteraction(); event.accepted = true } } }
