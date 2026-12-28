@@ -33,10 +33,18 @@ StyledRect {
             font: Tokens.font.body.medium
         }
 
+        StyledText {
+            visible: Audio.streams.length === 0
+            text: Tr.tr("No apps playing audio")
+            color: Colours.palette.m3outline
+            font: Tokens.font.body.small
+        }
+
         StyledListView {
             id: streams
 
             Layout.fillWidth: true
+            Layout.fillHeight: true
             // Room for a few apps; more than that scroll
             implicitHeight: Math.min(contentHeight, 200)
             clip: true

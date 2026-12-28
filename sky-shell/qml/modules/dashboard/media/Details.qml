@@ -7,6 +7,7 @@ import "../../../port/i18n"
 import "../../../components"
 import "../../../components/controls"
 import "../../../services"
+import "../../../utils"
 
 ColumnLayout {
     id: root
@@ -190,6 +191,25 @@ ColumnLayout {
                     Players.active.loopState = MprisLoopState.None;
             }
             implicitWidth: Math.round(implicitHeight * 0.9)
+        }
+    }
+
+    // How loud the output device is
+    RowLayout {
+        Layout.fillWidth: true
+        Layout.topMargin: Tokens.spacing.small
+        spacing: Tokens.spacing.small
+
+        MaterialIcon {
+            text: Icons.getVolumeIcon(Audio.volume, Audio.muted)
+            color: Colours.palette.m3onSurfaceVariant
+            fontStyle: Tokens.font.icon.small
+        }
+
+        StyledSlider {
+            Layout.fillWidth: true
+            value: Audio.muted ? 0 : Audio.volume
+            onInteraction: value => Audio.setVolume(value)
         }
     }
 }

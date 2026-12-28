@@ -543,12 +543,21 @@ ConfigStore {
         onShowWeatherChanged: root._w(this, ["dashboard", "showWeather"])
         property bool showClockSeconds: root._v(["dashboard", "showClockSeconds"], false)
         onShowClockSecondsChanged: root._w(this, ["dashboard", "showClockSeconds"])
+        property bool analogueClock: root._v(["dashboard", "analogueClock"], false)
+        onAnalogueClockChanged: root._w(this, ["dashboard", "analogueClock"])
+        property bool calendarEvents: root._v(["dashboard", "calendarEvents"], true)
+        onCalendarEventsChanged: root._w(this, ["dashboard", "calendarEvents"])
         property int mediaUpdateInterval: root._v(["dashboard", "mediaUpdateInterval"], 500)
         onMediaUpdateIntervalChanged: root._w(this, ["dashboard", "mediaUpdateInterval"])
         property int resourceUpdateInterval: root._v(["dashboard", "resourceUpdateInterval"], 1000)
         onResourceUpdateIntervalChanged: root._w(this, ["dashboard", "resourceUpdateInterval"])
         property int dragThreshold: root._v(["dashboard", "dragThreshold"], 50)
         onDragThresholdChanged: root._w(this, ["dashboard", "dragThreshold"])
+        property int gridColumns: root._v(["dashboard", "gridColumns"], 12)
+        onGridColumnsChanged: root._w(this, ["dashboard", "gridColumns"])
+        property int gridRows: root._v(["dashboard", "gridRows"], 6)
+        onGridRowsChanged: root._w(this, ["dashboard", "gridRows"])
+        readonly property ConfigList grid: ConfigList { store: root; path: ["dashboard", "grid"]; fields: ({"id": "", "x": 0, "y": 0, "w": 1, "h": 1}); defaults: [{"id": "weather", "x": 0, "y": 0, "w": 4, "h": 2}, {"id": "profile", "x": 4, "y": 0, "w": 5, "h": 2}, {"id": "clock", "x": 0, "y": 2, "w": 2, "h": 4}, {"id": "calendar", "x": 2, "y": 2, "w": 5, "h": 4}, {"id": "resources", "x": 7, "y": 2, "w": 2, "h": 4}, {"id": "media", "x": 9, "y": 0, "w": 3, "h": 6}] }
         readonly property QtObject performance: QtObject {
             property bool showBattery: root._v(["dashboard", "performance", "showBattery"], true)
             onShowBatteryChanged: root._w(this, ["dashboard", "performance", "showBattery"])
@@ -562,6 +571,10 @@ ConfigStore {
             onShowStorageChanged: root._w(this, ["dashboard", "performance", "showStorage"])
             property bool showNetwork: root._v(["dashboard", "performance", "showNetwork"], true)
             onShowNetworkChanged: root._w(this, ["dashboard", "performance", "showNetwork"])
+            property bool graphView: root._v(["dashboard", "performance", "graphView"], true)
+            onGraphViewChanged: root._w(this, ["dashboard", "performance", "graphView"])
+            property int graphColours: root._e(["dashboard", "performance", "graphColours"], ["Scheme", "Vibrant", "Monochrome"], 0)
+            onGraphColoursChanged: root._w(this, ["dashboard", "performance", "graphColours"], ["Scheme", "Vibrant", "Monochrome"])
         }
     }
     readonly property QtObject launcher: QtObject {

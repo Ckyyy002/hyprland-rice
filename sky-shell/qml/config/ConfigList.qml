@@ -44,8 +44,9 @@ QtObject {
         return values[index];
     }
 
-    function insert(props: var, index: int): var {
-        const end = index === undefined || index < 0 || index > count;
+    // At the end unless a place is given
+    function insert(props: var, index = -1): var {
+        const end = index < 0 || index > count;
         _edit(rows => rows.splice(end ? rows.length : index, 0, props));
         return at(end ? count - 1 : index);
     }

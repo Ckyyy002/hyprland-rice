@@ -51,6 +51,7 @@ Item {
 
         sourceComponent: Content {
             screenState: root.screenState
+            screenHeight: root.screenState.modelData.height
             facePicker: root.facePicker
         }
     }

@@ -5,14 +5,52 @@ import "../../config"
 import "../../port/i18n"
 import "../../port/services"
 import "../../components"
+import "../../components/controls"
 import "../../services"
 import "performance"
 
 Item {
     id: root
 
-    implicitWidth: placeholder.active ? Tokens.sizes.dashboard.perfPlaceholderWidth : content.implicitWidth
-    implicitHeight: placeholder.active ? placeholder.implicitHeight + Tokens.padding.extraLarge * 2 : content.implicitHeight
+    required property ScreenState screenState
+    required property real screenHeight
+
+    property bool processesExpanded
+
+    // The battery card, always the last card on the right in either layout, has an empty top right corner, so
+    // the button can sit inside it whenever it is shown
+    readonly property bool buttonInBatteryCorner: UPower.displayDevice.isLaptopBattery && Config.dashboard.performance.showBattery
+    readonly property real cardHeight: placeholder.active ? placeholder.implicitHeight + Tokens.padding.extraLarge * 2 : content.implicitHeight
+    readonly property real processListHeight: Math.max(150, Math.min(340, screenHeight - content.implicitHeight - 320))
+
+    implicitWidth: placeholder.active ? Tokens.sizes.dashboard.perfPlaceholderWidth : Math.max(content.implicitWidth, processesExpanded ? processList.implicitWidth : 0)
+    implicitHeight: root.cardHeight + (processesExpanded ? Tokens.spacing.small + processList.implicitHeight : 0)
+
+    onProcessesExpandedChanged: {
+        screenState.processList = processesExpanded;
+    }
+    Component.onDestruction: {
+        screenState.processList = false;
+    }
+
+    // A small control over the top right corner of the cards, like the media tab's equalizer button.
+    // On a laptop with the battery card shown, the top right corner is its empty corner
+    IconButton {
+        id: processesButton
+
+        x: root.width - width - Tokens.padding.medium
+        y: Tokens.padding.medium
+        z: 10
+        icon: "list_alt"
+        type: root.processesExpanded ? IconButton.Filled : IconButton.Tonal
+        isToggle: true
+        checked: root.processesExpanded
+        // The battery card is drawn in the secondary colours, the same ones a tonal button uses, so on it the
+        // idle button takes the primary ones instead. Opened, it is filled with primary either way
+        inactiveColour: root.buttonInBatteryCorner ? Colours.palette.m3primaryContainer : Colours.palette.m3secondaryContainer
+        inactiveOnColour: root.buttonInBatteryCorner ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSecondaryContainer
+        onClicked: root.processesExpanded = !root.processesExpanded
+    }
 
     Loader {
         id: placeholder
@@ -48,94 +86,138 @@ Item {
         }
     }
 
-    RowLayout {
+    Loader {
         id: content
 
         anchors.left: parent.left
         anchors.right: parent.right
-        spacing: Tokens.spacing.medium
         visible: !placeholder.active
+        // ResourceHistory is off when the graph view is disabled or paused by Power Saver
+        sourceComponent: ResourceHistory.enabled ? graphLayout : classicLayout
+    }
 
-        ColumnLayout {
-            id: mainColumn
+    ProcessList {
+        id: processList
 
-            Layout.fillWidth: true
+        // Under the card, or under the placeholder while that is what is showing
+        anchors.top: placeholder.active ? placeholder.bottom : content.bottom
+        anchors.topMargin: Tokens.spacing.small
+        width: root.implicitWidth
+        height: root.processesExpanded ? implicitHeight : 0
+        visible: root.processesExpanded
+        maxListHeight: root.processListHeight
+    }
+
+    // CPU, GPU, memory, network and storage combined into one graph card
+    Component {
+        id: graphLayout
+
+        RowLayout {
             spacing: Tokens.spacing.medium
 
-            RowLayout {
-                spacing: Tokens.spacing.medium
-                visible: cpuCard.active || gpuCard.active
+            WrappedLoader {
+                id: graphCard
 
-                WrappedLoader {
-                    id: cpuCard
-
-                    active: Config.dashboard.performance.showCpu
-
-                    sourceComponent: HeroCard {
-                        icon: "memory"
-                        label: Tr.tr("CPU")
-                        subLabel: Cpu.name
-                        usage: Cpu.percentage
-                        temperature: Cpu.temperature
-                        accent: Colours.palette.m3primary
-
-                        ServiceRef {
-                            service: Cpu
-                        }
-                    }
-                }
-
-                WrappedLoader {
-                    id: gpuCard
-
-                    active: Config.dashboard.performance.showGpu && Gpu.type !== GpuType.None
-
-                    sourceComponent: HeroCard {
-                        icon: "desktop_windows"
-                        label: Tr.tr("GPU")
-                        subLabel: Gpu.name || (Gpu.detecting ? Tr.tr("Detecting GPU...") : Tr.trCtx("None", "GPU name"))
-                        usage: Gpu.percentage
-                        temperature: Gpu.temperature
-                        accent: Colours.palette.m3secondary
-
-                        ServiceRef {
-                            service: Gpu
-                        }
-                    }
-                }
+                active: Config.dashboard.performance.showCpu || (Config.dashboard.performance.showGpu && Gpu.type !== GpuType.None) || Config.dashboard.performance.showMemory || Config.dashboard.performance.showNetwork || Config.dashboard.performance.showStorage
+                sourceComponent: ResourceGraph {}
             }
 
-            RowLayout {
-                spacing: Tokens.spacing.medium
-                visible: storageCard.active || networkCard.active || memoryCard.active
-
-                WrappedLoader {
-                    id: storageCard
-
-                    active: Config.dashboard.performance.showStorage
-                    sourceComponent: StorageCard {}
-                }
-
-                WrappedLoader {
-                    id: networkCard
-
-                    active: Config.dashboard.performance.showNetwork
-                    sourceComponent: NetworkCard {}
-                }
-
-                WrappedLoader {
-                    id: memoryCard
-
-                    active: Config.dashboard.performance.showMemory
-                    sourceComponent: MemoryCard {}
-                }
+            WrappedLoader {
+                Layout.fillWidth: !graphCard.active
+                active: UPower.displayDevice.isLaptopBattery && Config.dashboard.performance.showBattery
+                sourceComponent: BatteryTank {}
             }
         }
+    }
 
-        WrappedLoader {
-            Layout.fillWidth: false
-            active: UPower.displayDevice.isLaptopBattery && Config.dashboard.performance.showBattery
-            sourceComponent: BatteryTank {}
+    // The original Caelestia layout
+    Component {
+        id: classicLayout
+
+        RowLayout {
+            spacing: Tokens.spacing.medium
+
+            ColumnLayout {
+                id: mainColumn
+
+                Layout.fillWidth: true
+                spacing: Tokens.spacing.medium
+
+                RowLayout {
+                    spacing: Tokens.spacing.medium
+                    visible: cpuCard.active || gpuCard.active
+
+                    WrappedLoader {
+                        id: cpuCard
+
+                        active: Config.dashboard.performance.showCpu
+
+                        sourceComponent: HeroCard {
+                            icon: "memory"
+                            label: Tr.tr("CPU")
+                            subLabel: Cpu.name
+                            usage: Cpu.percentage
+                            temperature: Cpu.temperature
+                            accent: Colours.palette.m3primary
+
+                            ServiceRef {
+                                service: Cpu
+                            }
+                        }
+                    }
+
+                    WrappedLoader {
+                        id: gpuCard
+
+                        active: Config.dashboard.performance.showGpu && Gpu.type !== GpuType.None
+
+                        sourceComponent: HeroCard {
+                            icon: "desktop_windows"
+                            label: Tr.tr("GPU")
+                            subLabel: Gpu.name || (Gpu.detecting ? Tr.tr("Detecting GPU...") : Tr.trCtx("None", "GPU name"))
+                            usage: Gpu.percentage
+                            temperature: Gpu.temperature
+                            accent: Colours.palette.m3secondary
+
+                            ServiceRef {
+                                service: Gpu
+                            }
+                        }
+                    }
+                }
+
+                RowLayout {
+                    spacing: Tokens.spacing.medium
+                    visible: storageCard.active || networkCard.active || memoryCard.active
+
+                    WrappedLoader {
+                        id: storageCard
+
+                        active: Config.dashboard.performance.showStorage
+                        sourceComponent: StorageCard {}
+                    }
+
+                    WrappedLoader {
+                        id: networkCard
+
+                        active: Config.dashboard.performance.showNetwork
+                        sourceComponent: NetworkCard {}
+                    }
+
+                    WrappedLoader {
+                        id: memoryCard
+
+                        active: Config.dashboard.performance.showMemory
+                        sourceComponent: MemoryCard {}
+                    }
+                }
+            }
+
+            WrappedLoader {
+                Layout.fillWidth: false
+                active: UPower.displayDevice.isLaptopBattery && Config.dashboard.performance.showBattery
+                sourceComponent: BatteryTank {}
+            }
         }
     }
 

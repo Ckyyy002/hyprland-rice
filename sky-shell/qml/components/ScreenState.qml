@@ -21,4 +21,6 @@ PersistentProperties {
     // Dashboard state
     property int dashboardTab
     property date dashboardDate: new Date()
+    // The process list is open: its search field needs the keyboard
+    property bool processList
 }

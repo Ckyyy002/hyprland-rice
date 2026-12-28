@@ -1,5 +1,6 @@
 Content 1.0 Content.qml
-Dash 1.0 Dash.qml
+DashGrid 1.0 DashGrid.qml
+singleton DashTiles 1.0 DashTiles.qml
 Media 1.0 Media.qml
 Performance 1.0 Performance.qml
 Tabs 1.0 Tabs.qml

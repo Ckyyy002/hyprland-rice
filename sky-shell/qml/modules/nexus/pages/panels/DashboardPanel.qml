@@ -4,10 +4,29 @@ import QtQuick
 import QtQuick.Layouts
 import "../../../../config"
 import "../../../../port/i18n"
+import "../../../../components"
+import "../../../../components/controls"
+import "../../../../services"
+import "../../../dashboard"
 import "../../common"
 
 PageBase {
     id: root
+
+    readonly property list<MenuItem> graphColourItems: [
+        MenuItem {
+            text: Tr.tr("Scheme")
+            icon: "palette"
+        },
+        MenuItem {
+            text: Tr.tr("Vibrant")
+            icon: "looks"
+        },
+        MenuItem {
+            text: Tr.tr("Monochrome")
+            icon: "contrast"
+        }
+    ]
 
     title: Tr.tr("Dashboard")
     isSubPage: true
@@ -39,11 +58,69 @@ PageBase {
         }
 
         ToggleRow {
+            text: Tr.tr("Analogue clock")
+            subtext: Tr.tr("Show an analogue dial instead of the digital readout")
+            checked: Config.dashboard.analogueClock
+            onToggled: GlobalConfig.dashboard.analogueClock = checked
+        }
+
+        ToggleRow {
+            text: Tr.tr("Calendar events")
+            subtext: Tr.tr("Read GNOME Calendar for the calendar and event tiles")
+            checked: Config.dashboard.calendarEvents
+            onToggled: GlobalConfig.dashboard.calendarEvents = checked
+        }
+
+        ToggleRow {
             last: true
             text: Tr.tr("Show clock seconds")
             subtext: Tr.tr("Display seconds for the clock in the main panel")
             checked: Config.dashboard.showClockSeconds
             onToggled: GlobalConfig.dashboard.showClockSeconds = checked
+        }
+
+        // Tiles
+        SectionHeader {
+            text: Tr.tr("Tiles")
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Tokens.spacing.small
+            text: Tr.tr("Hold any tile on the Dashboard tab to edit it: drag tiles to move them, drag a corner to resize, and drag new ones in from the tray underneath.")
+            color: Colours.palette.m3outline
+            font: Tokens.font.label.small
+            wrapMode: Text.WordWrap
+        }
+
+        StepperRow {
+            first: true
+            label: Tr.tr("Columns")
+            subtext: Tr.tr("How many cells across the grid is")
+            value: Config.dashboard.gridColumns
+            from: Math.max(4, ...Config.dashboard.grid.values.map(e => e.x + e.w))
+            to: 16
+            stepSize: 1
+            onMoved: v => GlobalConfig.dashboard.gridColumns = Math.round(v)
+        }
+
+        StepperRow {
+            last: true
+            label: Tr.tr("Rows")
+            subtext: Tr.tr("How many cells down the grid is")
+            value: Config.dashboard.gridRows
+            from: Math.max(2, ...Config.dashboard.grid.values.map(e => e.y + e.h))
+            to: 12
+            stepSize: 1
+            onMoved: v => GlobalConfig.dashboard.gridRows = Math.round(v)
+        }
+
+        TextButton {
+            Layout.alignment: Qt.AlignRight
+            Layout.topMargin: Tokens.spacing.medium
+            text: Tr.tr("Reset layout")
+            type: TextButton.Tonal
+            onClicked: DashTiles.resetLayout()
         }
 
         // Tabs
@@ -84,6 +161,21 @@ PageBase {
 
         ToggleRow {
             first: true
+            text: Tr.tr("Graph view")
+            subtext: Tr.tr("One graph with 2 minutes of history. Off uses separate cards")
+            checked: Config.dashboard.performance.graphView
+            onToggled: GlobalConfig.dashboard.performance.graphView = checked
+        }
+
+        SelectRow {
+            label: Tr.tr("Graph colours")
+            subtext: Tr.tr("Scheme uses the current colour scheme; Vibrant uses its terminal colours")
+            menuItems: root.graphColourItems
+            active: root.graphColourItems[Config.dashboard.performance.graphColours]
+            onSelected: item => GlobalConfig.dashboard.performance.graphColours = root.graphColourItems.indexOf(item)
+        }
+
+        ToggleRow {
             text: Tr.tr("Battery")
             checked: Config.dashboard.performance.showBattery
             onToggled: GlobalConfig.dashboard.performance.showBattery = checked

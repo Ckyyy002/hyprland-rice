@@ -24,7 +24,8 @@ Item {
             Lyrics.clearTrack();
     }
 
-    readonly property real fadeAmount: 0.1
+    // A fifth of the pane at each end, so lines fade in and out rather than being cut
+    readonly property real fadeAmount: 0.2
     property list<string> lyricList: Lyrics.lyrics
 
     layer.enabled: true
@@ -225,8 +226,18 @@ Item {
         anchors.topMargin: parent.height * root.fadeAmount / 2
         anchors.bottomMargin: parent.height * root.fadeAmount / 2
 
-        displayMarginBeginning: anchors.topMargin
-        displayMarginEnd: anchors.bottomMargin
+        displayMarginBeginning: height
+        displayMarginEnd: height
+
+        // Half a view of room at each end, so the first and last lines can be centred too
+        header: Item {
+            width: 1
+            height: lyrics.height / 2
+        }
+        footer: Item {
+            width: 1
+            height: lyrics.height / 2
+        }
 
         model: root.lyricList
         Component.onCompleted: {
@@ -259,17 +270,17 @@ Item {
             anchors.right: lyrics.contentItem.right
 
             text: modelData || ". . ."
-            color: ListView.isCurrentItem ? Colours.palette.m3primary : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline
+            color: ListView.isCurrentItem ? Colours.palette.m3onSurface : mouse.containsMouse ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3outline
+            opacity: 0.55 + 0.45 * effectScale
             font: Tokens.font.body.medium
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
 
             layer.enabled: effectScale > 0
             layer.effect: MultiEffect {
                 shadowEnabled: true
-                shadowColor: Colours.palette.m3primary
+                shadowColor: Colours.palette.m3onSurface
                 shadowOpacity: 0.5 * lyric.effectScale
                 shadowBlur: 0.6 * lyric.effectScale
-                blur: 0.4 * lyric.effectScale
             }
 
             Behavior on effectScale {

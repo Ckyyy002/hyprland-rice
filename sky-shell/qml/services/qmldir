@@ -19,3 +19,6 @@ singleton Notepad 1.0 Notepad.qml
 singleton Stopwatch 1.0 Stopwatch.qml
 singleton Todo 1.0 Todo.qml
 singleton Caffeine 1.0 Caffeine.qml
+singleton CalendarEvents 1.0 CalendarEvents.qml
+singleton QuickToggles 1.0 QuickToggles.qml
+singleton ResourceHistory 1.0 ResourceHistory.qml

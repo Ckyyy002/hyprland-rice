@@ -55,6 +55,16 @@ MouseArea {
         }
     }
 
+    // The menu lives outside the panel it was opened from, so it has to go when that does
+    Connections {
+        function onVisibleChanged(): void {
+            if (!root.attachTo?.visible)
+                root.expanded = false;
+        }
+
+        target: root.attachTo
+    }
+
     TransformWatcher {
         id: watcher
 

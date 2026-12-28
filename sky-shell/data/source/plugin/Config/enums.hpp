@@ -19,6 +19,7 @@ namespace caelestia::shell::config {
     };
 
 ENUM(BarPosition, Left, Top)
+ENUM(PerfGraphColours, Scheme, Vibrant, Monochrome)
 ENUM(TodoClearAfter, Never, FiveMinutes, OneDay, SevenDays, EndOfWeek)
 ENUM(BarWorkspaceDisplay, Shapes, Text, Icons)
 ENUM(BarWorkspaceCapitalisation, Preserve, Upper, Lower)

@@ -12,6 +12,7 @@ singleton GlobalConfig 1.0 GlobalConfig.qml
 GpuType 1.0 GpuType.qml
 LyricsBackend 1.0 LyricsBackend.qml
 NotifsFullscreen 1.0 NotifsFullscreen.qml
+PerfGraphColours 1.0 PerfGraphColours.qml
 TemperatureUnit 1.0 TemperatureUnit.qml
 TodoClearAfter 1.0 TodoClearAfter.qml
 singleton TokenConfig 1.0 TokenConfig.qml

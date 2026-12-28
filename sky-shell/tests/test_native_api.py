@@ -50,7 +50,7 @@ Quickshell RadialGradient RadioButton Rectangle RectangularShadow Region Repeate
 RowLayout Scale Scope ScreencopyView ScriptAction ScriptModel ScrollBar SequentialAnimation ShaderEffect
 ShaderEffectSource Shape ShapePath ShellScreen Singleton Slider SplitParser StackView State Status StdioCollector
 Switch SystemClock SystemTray TabBar TabButton TapHandler Text TextField TextInput TextMetrics Timer ToolTip
-Accessible Canvas Flow Grid FontMetrics RegularExpressionValidator TextEdit
+Accessible Canvas Flow Grid FontMetrics PointerDevice WheelHandler RegularExpressionValidator TextEdit
 TransformWatcher Transition Translate Variants WlrKeyboardFocus WlrLayer WlrLayershell WrapperMouseArea
 """.split())
 

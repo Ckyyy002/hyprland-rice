@@ -4,3 +4,5 @@ Media 1.0 Media.qml
 Resources 1.0 Resources.qml
 SmallWeather 1.0 SmallWeather.qml
 User 1.0 User.qml
+Day 1.0 Day.qml
+Events 1.0 Events.qml

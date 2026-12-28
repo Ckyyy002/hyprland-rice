@@ -13,11 +13,37 @@ Singleton {
     id: root
 
     readonly property list<MprisPlayer> list: Mpris.players.values
-    readonly property MprisPlayer active: props.manualActive ?? list.find(p => getIdentity(p) === GlobalConfig.services.defaultPlayer) ?? list[0] ?? null
+    // Some players stay registered with nothing loaded; those are not offered or shown
+    readonly property list<MprisPlayer> mediaPlayers: list.filter(p => hasMedia(p))
+    // The last one picked or started, then one that plays, the default, or the first
+    readonly property MprisPlayer active: (hasMedia(props.manualActive) ? props.manualActive : null) ?? mediaPlayers.find(p => p.isPlaying) ?? mediaPlayers.find(p => getIdentity(p) === GlobalConfig.services.defaultPlayer) ?? mediaPlayers[0] ?? null
+    // Picked by hand: nothing takes over from it while it plays
+    property MprisPlayer pinned
     property alias manualActive: props.manualActive
 
     // Dedup key for progressive metadata (e.g. mpv-mpris/yt-dlp player fills title then artist later).
     property string lastNowPlayingKey: ""
+
+    function hasMedia(player: MprisPlayer): bool {
+        return !!(player?.trackTitle || player?.trackArtist);
+    }
+
+    function pick(player: MprisPlayer): void {
+        pinned = player;
+        props.manualActive = player;
+    }
+
+    // A player that starts becomes the active one, and one that stops hands over to any still playing
+    function followPlayback(player: MprisPlayer): void {
+        if (pinned && pinned !== player && pinned.isPlaying)
+            return;
+        if (pinned === player && !player.isPlaying)
+            pinned = null;
+        if (player.isPlaying)
+            props.manualActive = player;
+        else if (player === active)
+            props.manualActive = list.find(p => p !== player && p.isPlaying) ?? player;
+    }
 
     function getIdentity(player: MprisPlayer): string {
         if (!player)
@@ -81,6 +107,20 @@ Singleton {
         }
 
         target: root.active
+    }
+
+    Instantiator {
+        model: root.list
+
+        Connections {
+            required property MprisPlayer modelData
+
+            function onIsPlayingChanged(): void {
+                root.followPlayback(modelData);
+            }
+
+            target: modelData
+        }
     }
 
     PersistentProperties {
