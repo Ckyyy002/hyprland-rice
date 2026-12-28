@@ -20,6 +20,37 @@
 
 ## ✦ Gallery
 
+### Sky-Shell
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/v2.1/top-bar.jpg" alt="Sky-Shell with its bar along the top of the desktop"></td>
+    <td width="50%"><img src="screenshots/v2.1/quick-settings.jpg" alt="Quick settings open in the bottom right corner"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Top bar</b><br><sub>The bar sits on the left or along the top; switch it in settings.</sub></td>
+    <td align="center"><b>Quick settings</b><br><sub>Hold a toggle to move, resize or hide it.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/v2.1/notification-panel.jpg" alt="The notification panel on its to-do tab, and showing the timer"></td>
+    <td width="50%"><img src="screenshots/v2.1/desktop-widgets.jpg" alt="Clock, calendar, agenda, weather and media widgets over the wallpaper"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>To-do, notepad and timers</b><br><sub>Tabs in the notification panel, with sample tasks.</sub></td>
+    <td align="center"><b>Desktop widgets</b><br><sub>Clock, weather, calendar and media, each in several styles.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/v2.1/lock-flip.jpg" alt="Lock screen layout with a split-flap clock"></td>
+    <td width="50%"><img src="screenshots/v2.1/lock-bento.jpg" alt="Lock screen layout made of tiles"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Lock screen: Flip clock</b><br><sub>One of 36 layouts to pick from in settings.</sub></td>
+    <td align="center"><b>Lock screen: Bento</b><br><sub>Time, date, weather and battery as tiles.</sub></td>
+  </tr>
+</table>
+
+### Island
+
 <table>
   <tr>
     <td width="50%"><img src="screenshots/v1.1/island-media.jpg" alt="Island open on the media page"></td>
