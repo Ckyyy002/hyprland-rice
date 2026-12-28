@@ -1,0 +1,335 @@
+id = "sky-shell"
+name = "Sky-Shell"
+version = "0.1.0"
+summary = "Caelestia, made my own"
+description = """A personal fork of the Caelestia subshell: its framed bar, dashboard, launcher, utilities, session menu, sidebar and OSD, in plain QML, with its Nexus settings app, its lock screen and its desktop clock and visualiser."""
+license = "GPL-3.0-only"
+authors = ["Ckyyy002", "lhen"]
+tags = ["subshell", "left", "framed", "material3", "dashboard", "dock", "customizable"]
+upstream = "https://github.com/caelestia-dots/shell"
+origin = "upstream"
+accent = "#b4befe"
+surface = "#2c2c3f"
+preview = "preview.webp"
+official = false
+screenshots = [
+  "screenshots/bar-bluetooth.webp",
+  "screenshots/performance.webp",
+  "screenshots/session.webp",
+  "screenshots/settings.webp",
+]
+
+[shell]
+entry = "qml/Scene.qml"
+settingsWindow = "qml/settings/Main.qml"
+frameHost = "primary"
+owns = ["notifications", "osd"]
+modules = []
+shared = ["qml/assets/dino.png"]
+
+[[provides.desktopWidgets]]
+id = "sky-shell-widgets"
+name = "Sky-Shell Widgets"
+description = "Sky-Shell's desktop clocks, weather, calendar, media player and audio visualiser."
+roster = "qml/components/desktopWidgets/sky-shell-widgets/roster.json"
+widget = "qml/components/desktopWidgets/sky-shell-widgets/Widget.qml"
+
+[[provides.preset]]
+id = "sky-shell-default"
+name = "Sky-Shell"
+description = "The complete Sky-Shell frame, with its launcher drawer on Ryoku's launcher route, its lock screen and its recorder card."
+file = "data/presets/sky-shell-default.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-signature"
+name = "Caelestia"
+file = "data/colorschemes/sky-shell-signature.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-catppuccin-frappe"
+name = "Catppuccin Frappe"
+file = "data/colorschemes/sky-shell-catppuccin-frappe.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-catppuccin-latte"
+name = "Catppuccin Latte"
+file = "data/colorschemes/sky-shell-catppuccin-latte.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-catppuccin-macchiato"
+name = "Catppuccin Macchiato"
+file = "data/colorschemes/sky-shell-catppuccin-macchiato.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-catppuccin-mocha"
+name = "Catppuccin Mocha"
+file = "data/colorschemes/sky-shell-catppuccin-mocha.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-darkgreen-hard"
+name = "Darkgreen Hard"
+file = "data/colorschemes/sky-shell-darkgreen-hard.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-darkgreen"
+name = "Darkgreen"
+file = "data/colorschemes/sky-shell-darkgreen.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-dracula"
+name = "Dracula"
+file = "data/colorschemes/sky-shell-dracula.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-everblush"
+name = "Everblush"
+file = "data/colorschemes/sky-shell-everblush.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-everforest-hard"
+name = "Everforest Hard"
+file = "data/colorschemes/sky-shell-everforest-hard.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-everforest"
+name = "Everforest"
+file = "data/colorschemes/sky-shell-everforest.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-everforest-soft"
+name = "Everforest Soft"
+file = "data/colorschemes/sky-shell-everforest-soft.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-gruvbox-hard"
+name = "Gruvbox Hard"
+file = "data/colorschemes/sky-shell-gruvbox-hard.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-gruvbox"
+name = "Gruvbox"
+file = "data/colorschemes/sky-shell-gruvbox.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-gruvbox-soft"
+name = "Gruvbox Soft"
+file = "data/colorschemes/sky-shell-gruvbox-soft.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-nord"
+name = "Nord"
+file = "data/colorschemes/sky-shell-nord.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-oldworld"
+name = "Oldworld"
+file = "data/colorschemes/sky-shell-oldworld.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-onedark"
+name = "Onedark"
+file = "data/colorschemes/sky-shell-onedark.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-rosepine-dawn"
+name = "Rosepine Dawn"
+file = "data/colorschemes/sky-shell-rosepine-dawn.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-rosepine"
+name = "Rosepine"
+file = "data/colorschemes/sky-shell-rosepine.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-rosepine-moon"
+name = "Rosepine Moon"
+file = "data/colorschemes/sky-shell-rosepine-moon.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-shadotheme"
+name = "Shadotheme"
+file = "data/colorschemes/sky-shell-shadotheme.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-solarized"
+name = "Solarized"
+file = "data/colorschemes/sky-shell-solarized.json"
+
+[[provides.colorscheme]]
+id = "sky-shell-tokyonight"
+name = "Tokyonight"
+file = "data/colorschemes/sky-shell-tokyonight.json"
+
+[[provides.preset]]
+id = "sky-shell-signature"
+name = "Caelestia"
+file = "data/presets/sky-shell-signature.json"
+description = "The Caelestia theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-signature-light"
+name = "Caelestia Light"
+file = "data/presets/sky-shell-signature-light.json"
+description = "The Caelestia theme in light mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-catppuccin-frappe"
+name = "Catppuccin Frappe"
+file = "data/presets/sky-shell-catppuccin-frappe.json"
+description = "The Catppuccin Frappe theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-catppuccin-latte"
+name = "Catppuccin Latte"
+file = "data/presets/sky-shell-catppuccin-latte.json"
+description = "The Catppuccin Latte theme in light mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-catppuccin-macchiato"
+name = "Catppuccin Macchiato"
+file = "data/presets/sky-shell-catppuccin-macchiato.json"
+description = "The Catppuccin Macchiato theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-catppuccin-mocha"
+name = "Catppuccin Mocha"
+file = "data/presets/sky-shell-catppuccin-mocha.json"
+description = "The Catppuccin Mocha theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-darkgreen-hard"
+name = "Darkgreen Hard"
+file = "data/presets/sky-shell-darkgreen-hard.json"
+description = "The Darkgreen Hard theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-darkgreen"
+name = "Darkgreen"
+file = "data/presets/sky-shell-darkgreen.json"
+description = "The Darkgreen theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-dracula"
+name = "Dracula"
+file = "data/presets/sky-shell-dracula.json"
+description = "The Dracula theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-everblush"
+name = "Everblush"
+file = "data/presets/sky-shell-everblush.json"
+description = "The Everblush theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-everforest-hard"
+name = "Everforest Hard"
+file = "data/presets/sky-shell-everforest-hard.json"
+description = "The Everforest Hard theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-everforest"
+name = "Everforest"
+file = "data/presets/sky-shell-everforest.json"
+description = "The Everforest theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-everforest-light"
+name = "Everforest Light"
+file = "data/presets/sky-shell-everforest-light.json"
+description = "The Everforest theme in light mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-everforest-soft"
+name = "Everforest Soft"
+file = "data/presets/sky-shell-everforest-soft.json"
+description = "The Everforest Soft theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-gruvbox-hard"
+name = "Gruvbox Hard"
+file = "data/presets/sky-shell-gruvbox-hard.json"
+description = "The Gruvbox Hard theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-gruvbox-hard-light"
+name = "Gruvbox Hard Light"
+file = "data/presets/sky-shell-gruvbox-hard-light.json"
+description = "The Gruvbox Hard theme in light mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-gruvbox"
+name = "Gruvbox"
+file = "data/presets/sky-shell-gruvbox.json"
+description = "The Gruvbox theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-gruvbox-light"
+name = "Gruvbox Light"
+file = "data/presets/sky-shell-gruvbox-light.json"
+description = "The Gruvbox theme in light mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-gruvbox-soft"
+name = "Gruvbox Soft"
+file = "data/presets/sky-shell-gruvbox-soft.json"
+description = "The Gruvbox Soft theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-gruvbox-soft-light"
+name = "Gruvbox Soft Light"
+file = "data/presets/sky-shell-gruvbox-soft-light.json"
+description = "The Gruvbox Soft theme in light mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-nord"
+name = "Nord"
+file = "data/presets/sky-shell-nord.json"
+description = "The Nord theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-oldworld"
+name = "Oldworld"
+file = "data/presets/sky-shell-oldworld.json"
+description = "The Oldworld theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-onedark"
+name = "Onedark"
+file = "data/presets/sky-shell-onedark.json"
+description = "The Onedark theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-rosepine-dawn"
+name = "Rosepine Dawn"
+file = "data/presets/sky-shell-rosepine-dawn.json"
+description = "The Rosepine Dawn theme in light mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-rosepine"
+name = "Rosepine"
+file = "data/presets/sky-shell-rosepine.json"
+description = "The Rosepine theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-rosepine-moon"
+name = "Rosepine Moon"
+file = "data/presets/sky-shell-rosepine-moon.json"
+description = "The Rosepine Moon theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-shadotheme"
+name = "Shadotheme"
+file = "data/presets/sky-shell-shadotheme.json"
+description = "The Shadotheme theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-solarized"
+name = "Solarized"
+file = "data/presets/sky-shell-solarized.json"
+description = "The Solarized theme in dark mode: its colours across the desktop."
+
+[[provides.preset]]
+id = "sky-shell-tokyonight"
+name = "Tokyonight"
+file = "data/presets/sky-shell-tokyonight.json"
+description = "The Tokyonight theme in dark mode: its colours across the desktop."

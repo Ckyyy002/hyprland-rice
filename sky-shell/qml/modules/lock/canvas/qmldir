@@ -1,0 +1,33 @@
+AnalogueClock 1.0 AnalogueClock.qml
+AvatarElement 1.0 AvatarElement.qml
+BatteryCard 1.0 BatteryCard.qml
+BigClock 1.0 BigClock.qml
+CalendarElement 1.0 CalendarElement.qml
+Chip 1.0 Chip.qml
+ChipsElement 1.0 ChipsElement.qml
+ClockElement 1.0 ClockElement.qml
+ClockFace 1.0 ClockFace.qml
+DateElement 1.0 DateElement.qml
+DividerElement 1.0 DividerElement.qml
+DotClock 1.0 DotClock.qml
+ElementHost 1.0 ElementHost.qml
+singleton Elements 1.0 Elements.qml
+EqualizerElement 1.0 EqualizerElement.qml
+FlipClock 1.0 FlipClock.qml
+GreetingElement 1.0 GreetingElement.qml
+LockCanvas 1.0 LockCanvas.qml
+singleton LockPresets 1.0 LockPresets.qml
+MediaElement 1.0 MediaElement.qml
+PanelElement 1.0 PanelElement.qml
+PasswordElement 1.0 PasswordElement.qml
+SessionElement 1.0 SessionElement.qml
+StatElement 1.0 StatElement.qml
+StatusElement 1.0 StatusElement.qml
+TerminalElement 1.0 TerminalElement.qml
+TextBlock 1.0 TextBlock.qml
+TextElement 1.0 TextElement.qml
+UsernameElement 1.0 UsernameElement.qml
+WeatherElement 1.0 WeatherElement.qml
+WeatherPill 1.0 WeatherPill.qml
+WidgetsElement 1.0 WidgetsElement.qml
+WordsClock 1.0 WordsClock.qml

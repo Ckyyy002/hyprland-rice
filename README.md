@@ -5,7 +5,7 @@
 **A calm, glassy Hyprland desktop on Ryoku Linux — with a living top-bar Island, floating bubbles, and tweaks that survive every update.**
 
 ![Hyprland](https://img.shields.io/badge/Hyprland-0.57-58E1FF?style=for-the-badge&logo=hyprland&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.2-C9A227?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.1-C9A227?style=for-the-badge)
 ![Ryoku](https://img.shields.io/badge/Ryoku-Amaterasu%201.0.7-0F2A4A?style=for-the-badge)
 ![Quickshell](https://img.shields.io/badge/Quickshell-QML-41CD52?style=for-the-badge&logo=qt&logoColor=white)
 ![Arch](https://img.shields.io/badge/CachyOS-Arch-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
@@ -140,6 +140,7 @@ Each version lives on its own branch; `main` follows the newest.
 
 | Branch | What's new |
 |---|---|
+| [`v2.1`](https://github.com/Ckyyy002/hyprland-rice/tree/v2.1) | [Sky-Shell](sky-shell/): a Ryoku subshell based on Caelestia with parts from Novae: optional top bar, to-do / notepad / timers in the notification panel, rearrangeable quick settings, 36 lock screen layouts, desktop widgets. Try it with `ryostore test sky-shell` |
 | [`v1.2`](https://github.com/Ckyyy002/hyprland-rice/tree/v1.2) | Volume / brightness islands on the lock screen · <kbd>Space</kbd> opens the lock's password field · <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> power menu |
 | [`v1.1`](https://github.com/Ckyyy002/hyprland-rice/tree/v1.1) | Monday-first calendars · softly blurred notes pad · workspace number in the Island with dots in the right order · update watcher covers the new patched folders |
 | [`v1.0`](https://github.com/Ckyyy002/hyprland-rice/tree/v1.0) | First release: Island bar tweaks, Timers bubble, lock screen, update-proof patches |

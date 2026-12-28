@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Sky-Shell Launcher"
+description = "Sky-Shell's launcher drawer: app search, and behind \">\" its actions, among them the calculator, colour schemes, wallpapers and session commands. It slides out of Sky-Shell's frame when the whole Sky-Shell desktop is selected, otherwise out of the bottom edge of the screen on its own."

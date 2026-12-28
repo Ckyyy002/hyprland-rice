@@ -1,0 +1,8 @@
+{
+  "components": {
+    "launcher": "sky-shell-launcher",
+    "lockscreen": "sky-shell-lock",
+    "recording": "sky-shell-recording"
+  },
+  "settings": {}
+}
