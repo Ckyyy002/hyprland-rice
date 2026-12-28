@@ -1,0 +1,62 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+import "../../config"
+import "../../port/i18n"
+import "../../components"
+import "../../services"
+import "."
+
+Singleton {
+    id: root
+
+    function create(parent: Item, props: var): void {
+        nexusComp.createObject(parent ?? dummy, props);
+    }
+
+    QtObject {
+        id: dummy
+    }
+
+    Component {
+        id: nexusComp
+
+        FloatingWindow {
+            id: win
+
+            property int startPage
+
+            color: Colours.tPalette.m3surface
+            surfaceFormat.opaque: false
+
+            onVisibleChanged: {
+                if (!visible)
+                    destroy();
+            }
+
+            implicitWidth: nexus.implicitWidth
+            implicitHeight: nexus.implicitHeight
+
+            minimumSize.width: contentItem.Tokens.sizes.nexus.minWidth
+            minimumSize.height: contentItem.Tokens.sizes.nexus.minHeight
+
+
+            title: Tr.tr("Nexus — %1").arg(PageRegistry.pages[nexus.nState.currentPageIdx].label)
+
+            Nexus {
+                id: nexus
+
+                anchors.fill: parent
+                nState.screen: win.screen
+                nState.isWindow: true
+                Component.onCompleted: nState.currentPageIdx = win.startPage
+                onClose: win.destroy()
+            }
+
+            Behavior on color {
+                CAnim {}
+            }
+        }
+    }
+}

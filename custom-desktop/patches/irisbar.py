@@ -18,14 +18,16 @@ EDITS = [
      """import shell.services as Ryoku
 import stage as Stage
 """),
-    ("""                onOverlaidChanged: if (!barWindow.overlaid) GlobalStates.irisChassisEpoch++
+    ("""                onOverlaidChanged: if (!barWindow.overlaid) IrisState.chassisEpoch++
+                // The Stage Editor's card lifts the framed chassis over windows, as it lifts the desktop.
                 WlrLayershell.layer: barWindow.overlaid || cardFrameLayer.framed ? WlrLayer.Overlay : WlrLayer.Top
 """,
-     """                onOverlaidChanged: if (!barWindow.overlaid) GlobalStates.irisChassisEpoch++
+     """                onOverlaidChanged: if (!barWindow.overlaid) IrisState.chassisEpoch++
                 // Custom (irisbar.py): above the desktop layer while a desktop widget is typing.
                 readonly property bool desktopTyping: String(Stage.GlobalStates.widgetTypingOwner || "")
                     .indexOf((barWindow.screen?.name ?? "") + "|") === 0
-                onDesktopTypingChanged: if (!barWindow.desktopTyping) GlobalStates.irisChassisEpoch++
+                onDesktopTypingChanged: if (!barWindow.desktopTyping) IrisState.chassisEpoch++
+                // The Stage Editor's card lifts the framed chassis over windows, as it lifts the desktop.
                 WlrLayershell.layer: barWindow.overlaid || cardFrameLayer.framed || barWindow.desktopTyping
                     ? WlrLayer.Overlay : WlrLayer.Top
 """),

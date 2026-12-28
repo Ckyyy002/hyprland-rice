@@ -1,0 +1,7 @@
+[
+  {"id":"clock","prefix":"skyShellClock","label":"Sky-Shell Clock","icon":"schedule","gloss":"時計","kind":"face","sizes":["default","analogue","face","stacked","large","world"],"style":"original"},
+  {"id":"visualiser","prefix":"skyShellVisualiser","label":"Sky-Shell Visualiser","icon":"graphic_eq","gloss":"音","kind":"face","sizes":["default"],"style":"original"},
+  {"id":"weather","prefix":"skyShellWeather","label":"Sky-Shell Weather","icon":"partly_cloudy_day","gloss":"天気","kind":"face","sizes":["forecast","compact","hourly","details","mini"],"style":"original"},
+  {"id":"calendar","prefix":"skyShellCalendar","label":"Sky-Shell Calendar","icon":"calendar_month","gloss":"暦","kind":"face","sizes":["month","week","today","agenda"],"style":"original"},
+  {"id":"media","prefix":"skyShellMedia","label":"Sky-Shell Media","icon":"music_note","gloss":"音楽","kind":"face","sizes":["player","cover"],"style":"original"}
+]

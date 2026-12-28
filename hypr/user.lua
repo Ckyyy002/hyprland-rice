@@ -50,3 +50,15 @@ hl.window_rule({
 
 -- Ctrl+Alt+P: the iris session menu (power off, reboot, logout, suspend, lock).
 hl.bind("CTRL + ALT + P", hl.dsp.exec_cmd("qs -c shell ipc call globalActions run open-session"))
+
+-- Print: instant full-screen shot (scripts/fullshot). Super+Shift+S keeps Ryoku's trimmer.
+hl.unbind("SUPER + SHIFT + S")
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("ryoku-cmd-ryoshot"))
+hl.unbind("Print")
+hl.bind("Print", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/fullshot"))
+
+-- Caps Lock: iris (Shima) shows its own pop-up, so drop Ryoku's duplicate lockkeys one.
+hl.unbind("Caps_Lock")
+
+-- Rounder window corners (was 15 from settings.lua).
+hl.config({ decoration = { rounding = 24 } })

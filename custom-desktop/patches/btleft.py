@@ -15,26 +15,21 @@ src, out = sys.argv[1], sys.argv[2]
 s = open(src).read()
 
 EDITS = [
-    # When the left satellite is free for Bluetooth.
+    # Bluetooth takes the left satellite while nothing else wants it.
     ("""    readonly property bool leftSatelliteShown: root.leftSatelliteRest && !root.inlineExpanded
+    readonly property bool leftSatelliteRest: IrisStyle.cluster && !root.zoned
+        && !root.floatingSlots.includes("left")
+        && root.leftKind.length > 0
 """,
-     """    // Custom (btleft.py): Bluetooth takes the left satellite while the activity
-    // bubble is placed elsewhere or has nothing to show.
-    readonly property bool btLeading: IrisStyle.cluster && BluetoothStatus.available
-        && (root.floatingSlots.includes("left") || root.primary === "idle")
+     """    // Custom (btleft.py): Bluetooth takes the left satellite while no activity
+    // (media, timer, recording) is using it.
+    readonly property bool btLeading: IrisStyle.cluster && !root.zoned
+        && !root.floatingSlots.includes("left") && root.leftKind.length === 0
+        && BluetoothStatus.available
     readonly property bool leftSatelliteShown: root.leftSatelliteRest && !root.inlineExpanded
-"""),
-    # Rest (and so show) the left satellite for Bluetooth too.
-    ("""        && !root.floatingSlots.includes("left")
-        && root.primary !== "idle"
-""",
-     """        && (root.btLeading || (!root.floatingSlots.includes("left")
-        && root.primary !== "idle"))
-"""),
-    # The island does not also carry what the satellite shows.
-    ("""        return root.leftSatelliteRest && kind === "media"
-""",
-     """        return root.leftSatelliteRest && kind === (root.btLeading ? "bluetooth" : "media")
+    readonly property bool leftSatelliteRest: IrisStyle.cluster && !root.zoned
+        && !root.floatingSlots.includes("left")
+        && (root.btLeading || root.leftKind.length > 0)
 """),
     # No album-art handoff from a satellite that shows Bluetooth.
     ("""    readonly property Item restingCover: IrisStyle.cluster && leftSatellite.shown
@@ -42,21 +37,24 @@ EDITS = [
      """    readonly property Item restingCover: IrisStyle.cluster && leftSatellite.shown && !root.btLeading
 """),
     # What it shows and what a click does.
-    ("""        slot: "left"
-        leftSide: true
-        kind: root.primary
+    ("""        kind: root.leftKind
+        task: root.islandActivity.length > 0 ? root.secondaryTask : root.task
         shown: root.leftSatelliteShown
         resting: root.leftSatelliteRest
         onActivated: {
             if (root.mediaBubbleCard)""",
-     """        slot: "left"
-        leftSide: true
-        kind: root.btLeading ? "bluetooth" : root.primary
+     """        kind: root.btLeading ? "bluetooth" : root.leftKind
+        task: root.islandActivity.length > 0 ? root.secondaryTask : root.task
         shown: root.leftSatelliteShown
         resting: root.leftSatelliteRest
         onActivated: {
             if (root.btLeading) root.activateBubble("bluetooth", leftSatellite)
             else if (root.mediaBubbleCard)"""),
+    # The chassis lays out the bubble Bluetooth shows.
+    ("""        left: IrisStyle.cluster ? root.leftKind : "",
+""",
+     """        left: IrisStyle.cluster ? (root.btLeading ? "bluetooth" : root.leftKind) : "",
+"""),
 ]
 
 for old, new in EDITS:
